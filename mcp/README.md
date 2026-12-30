@@ -1,8 +1,8 @@
 # Breakscale MCP server
 
-This lets an AI assistant work with Breakscale for you. Ask it to draw a rate limiter, or to read your code and turn the architecture into a design, and it builds the design, runs it through the same simulation engine as breakscale.tech, and comes back with real numbers: where the latency goes, what saturates first, what fails and why. It also gives you a breakscale.tech link that opens the design straight in your browser.
+This lets an AI assistant use Breakscale. Ask it to draw a rate limiter, or to read your code and turn the architecture into a design, and it builds the design, runs it through the same simulation engine as breakscale.tech, and returns measured numbers: where the latency goes, what saturates first, what fails and why. It also returns a breakscale.tech link that opens the design straight in your browser.
 
-In assistants that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) the design also opens as a live Breakscale canvas right in the chat. You can press play, drag the traffic up, move things around, and whatever you change goes back to the assistant, so its next edit starts from what you are looking at.
+In assistants that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) the design also opens as a live Breakscale canvas in the chat. You can press play, drag the traffic up, move things around, and whatever you change goes back to the assistant, so its next edit starts from what you are looking at.
 
 | Tool            | What it does                                                                                 |
 | --------------- | -------------------------------------------------------------------------------------------- |
@@ -14,9 +14,9 @@ In assistants that support [MCP Apps](https://modelcontextprotocol.io/docs/exten
 
 ## Connect your assistant
 
-There are two ways in, and both give you the same five tools.
+There are two options, with the same five tools.
 
-- **The hosted server**, `https://mcp.breakscale.tech/mcp`. Nothing to install and nothing to run: add the URL and ask. This is the easiest way, and the only one claude.ai can use.
+- **The hosted server**, `https://mcp.breakscale.tech/mcp`. Nothing to install and nothing to run: add the URL and ask. claude.ai can only use this option.
 - **On your own machine**, with `npx -y breakscale-mcp --stdio`. It needs [Node](https://nodejs.org) 20 or newer, and the simulation then runs on your computer instead of ours.
 
 Which assistants draw the canvas in the chat, according to the [MCP client matrix](https://modelcontextprotocol.io/extensions/client-matrix):
@@ -54,7 +54,7 @@ or, to run it locally:
 claude mcp add --scope user breakscale -- npx -y breakscale-mcp --stdio
 ```
 
-`--scope user` makes it available in every project, which is what you want for "read my code and turn it into a design". Without it the server is only added for the folder you ran the command in. Run `/mcp` inside Claude Code to check it connected, and `claude mcp remove breakscale --scope user` to take it out again.
+`--scope user` makes it available in every project. Without it the server is only added for the folder you ran the command in. Run `/mcp` inside Claude Code to check it connected, and `claude mcp remove breakscale --scope user` to take it out again.
 
 To share it with everyone working in one repo, put this in `.mcp.json` at the repo root:
 
@@ -180,7 +180,7 @@ Anything that speaks MCP over HTTP can use `https://mcp.breakscale.tech/mcp`, an
 
 To open a saved `.breakscale` file, use **Settings > Open a file** on breakscale.tech, or in the VS Code extension after running **Open Breakscale**. Opening the file directly in an editor shows its JSON; the extension does not claim the file type.
 
-## Working on it
+## Development
 
 You need [Bun](https://bun.sh) to build it from this repo:
 

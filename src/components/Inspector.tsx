@@ -460,12 +460,11 @@ const KIND_BLURB: Record<NodeKind, string> = {
     'Sends requests and waits for each answer. Its timeout decides when a slow reply becomes a failure.',
   lb: 'Spreads requests across its targets. Its own pool and backlog can saturate before theirs do.',
   service:
-    'The workhorse. How many it handles at once, divided by how long each takes, is the ceiling everything else queues behind.',
+    'How many it handles at once, divided by how long each takes, is the ceiling everything else queues behind.',
   cache:
     'Answers hits without touching downstream. With a set hit rate, each cache rolls its own chance, so stacking them multiplies misses. Turn on remembering keys and a later cache only sees what the earlier one could not keep.',
   db: 'Works on a few requests at once. When they are all busy, the rest wait in line here.',
-  queue:
-    'A buffer. Depth is the whole story: it absorbs bursts up to the limit, then turns work away.',
+  queue: 'A buffer. It absorbs bursts up to the depth limit, then turns work away.',
   worker:
     'Drains a queue at its own pace. Too few workers and the backlog never recovers.',
   replica:
@@ -482,7 +481,7 @@ const KIND_BLURB: Record<NodeKind, string> = {
   breaker:
     'Watches its downstream and stops calling it once it is failing. Cutting the traffic to zero is what gives a struggling dependency room to recover.',
   objectstore:
-    'Blob storage. Every request pays a high flat latency, but the pool is wide enough that saturating it takes deliberate effort. Not a database, and that is the point.',
+    'Blob storage. Every request pays a high flat latency, but the pool is wide enough that saturating it takes deliberate effort. It is not a database.',
   searchindex:
     'Searches are cheap; writes pay an indexing surcharge and only become searchable after the refresh lag. The stale-search rate is that lag made visible.',
   timeseriesdb:
@@ -490,22 +489,22 @@ const KIND_BLURB: Record<NodeKind, string> = {
   graphdb:
     'Stores relationships. Every extra hop of traversal depth multiplies the edges visited by three, so a friends-of-friends query costs triple and one more hop triples it again.',
   coldstorage:
-    'The archive tier: cheap to keep, seconds to read. Fine for a trickle of restores behind a queue, hopeless for anything a user is waiting on.',
+    'Archive storage: cheap to keep, seconds to read. Fine for a trickle of restores behind a queue, hopeless for anything a user is waiting on.',
   vectordb:
     'Similarity search over embeddings. Cost grows with the log of the corpus and explodes as recall approaches perfect, so the recall slider is a latency slider read backwards.',
   streambroker:
     'A partitioned, replayable log. Producers are acked instantly; each outgoing edge is an independent consumer group whose lag grows when its consumers are slower than the producers. Partition count, not consumer count, caps how fast a group can drain.',
   pubsub:
-    'One publish becomes one delivery per subscriber. A slow subscriber sheds at its own node without delaying the others, but the total load is multiplied by the fan-out, whether you noticed or not.',
+    'One publish becomes one delivery per subscriber. A slow subscriber sheds at its own node without delaying the others, but the total load is multiplied by the fan-out.',
   websocket:
     'Holds long-lived connections. Capacity is concurrent connections held, not requests per second: at 30 new connections a second held 8 seconds each, 240 slots are simply occupied. Chat systems run out of sockets long before they run out of CPU.',
   apigateway:
-    'The front door: authenticates, rate limits, and routes each request to the backend its weights choose. Three components worth of refusals happen here so the backends only ever see traffic worth serving.',
+    'Authenticates, rate limits, and routes each request to the backend its weights choose. It refuses traffic for three reasons, so the backends only see requests that passed all three.',
   sidecar:
     'A proxy beside one service. It charges its service time on every single request, and pays you back with retries, a per-attempt deadline, and ejecting the upstream after repeated failures. Put one at every hop and watch the taxes stack; that is a service mesh.',
   lambda:
     'Scales instantly with load, up to its concurrency cap, and there is no queue past it. The catch is the cold start: a request that finds no warm instance pays a large extra latency, so idle periods and bursts are exactly when it is slowest.',
-  cron: 'Fires on a schedule and dumps its whole batch at once. The database that handles the steady daytime load falls over at midnight not because traffic grew, but because this arrived all in the same instant.',
+  cron: 'Fires on a schedule and dumps its whole batch at once. A database that handles the daytime load can fail on this batch, because it all arrives in the same instant.',
   bulkhead:
     'Caps how many calls may be outstanding to the dependency behind it. When that dependency slows down, the pool fills within one round trip and the excess fails fast here, instead of queueing behind a sick service.',
   retryqueue:
@@ -2262,7 +2261,7 @@ function CronPanel({ stats }: { stats: NodeStats }) {
       </div>
       <p className="ins-hint">
         Between firings it does nothing at all. The whole batch lands downstream in the
-        same instant, which is exactly what makes it dangerous.
+        same instant.
       </p>
     </Section>
   );
@@ -2300,8 +2299,8 @@ function RegionPanel({ stats }: { stats: NodeStats }) {
       </div>
       {dark && (
         <p className="ins-hint is-danger">
-          Mid-failover: every request arriving right now fails. This window is what
-          failover costs, and it is never free.
+          Mid-failover: every request arriving right now fails. This window is the cost
+          of failover.
         </p>
       )}
     </Section>

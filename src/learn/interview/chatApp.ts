@@ -82,7 +82,7 @@ export const CHAT_APP: Question = {
     method:
       'Divide a day by 86,400 seconds to get a rate. These are teaching figures, not facts about any real product.',
     framing: {
-      say: 'This path teaches how systems behave when busy. Interview practice is a bonus.',
+      say: 'This path teaches how systems behave when busy.',
       ref: HELLO_PREPARE,
     },
   },

@@ -9,7 +9,7 @@ and the same goes for the people building it.
 
 ## Before you start
 
-**Found something small and obvious?** Send the pull request. No ceremony needed.
+**Found something small and obvious?** Send the pull request.
 
 **Want to add a component, a preset, or anything touching the engine?** Open an issue first and
 describe the approach. It takes a few minutes and it saves you writing something that then has to
@@ -133,7 +133,7 @@ before adding one.
 Components live in a registry, so the event loop has no per-kind branching. Adding one means:
 
 1. Add the kind to `NodeKind` in `src/sim/types.ts`.
-2. Add any config fields it genuinely needs, each with a doc comment stating meaning and units.
+2. Add any config fields it needs, each with a doc comment stating meaning and units.
 3. Write a behaviour object in the matching `src/sim/behaviour-*.ts` file.
 4. Add a `defaultConfig` entry and a label.
 5. Give it a readout in `readoutFor` in `src/components/Canvas.tsx`. Show what an engineer would
@@ -141,7 +141,7 @@ Components live in a registry, so the event loop has no per-kind branching. Addi
 6. Add a glossary entry in `src/content/glossary.ts` explaining what it is and why it matters.
 7. Write a test that proves it behaves differently from everything else.
 
-That last point is the real bar. A component that is just an existing one with different default
+That last point is the bar. A component that is just an existing one with different default
 numbers should not be added; it makes the palette longer without teaching anything new.
 
 ## Adding a preset
@@ -177,7 +177,7 @@ What this means for adding a new vendor size:
 - Only add fields you can cite. If the vendor does not publish a number in readable text, leave the
   field out rather than estimate it, the same way the existing files leave `vcpu` off an Azure
   Managed Redis SKU that only states it inside an image. `derive.ts` already treats a missing vCPU
-  as "nothing honest to say" and skips the size rather than inventing a slot count.
+  as having no estimate and skips the size.
 - A published `maxConnections` figure is a real ceiling, so where the vendor states one, `derive.ts`
   takes the smaller of it and the vCPU-based estimate (`Math.min`). It does not replace the vCPU
   estimate, it only caps it: if vCPU already implies fewer slots than `maxConnections`, vCPU still
@@ -198,8 +198,7 @@ The audience is a first-year CS student who has not taken a queueing theory cour
 
 ## Design constraints
 
-The interface follows a few rules that exist because breaking them made earlier versions look
-generated rather than designed:
+The interface follows these rules:
 
 - No emoji in the interface.
 - No glassmorphism, gradient text, or glowing shadows.
@@ -257,7 +256,7 @@ Include what you did, what you expected, and what happened. If it involves the s
 preset name and the load you were running at are usually enough to reproduce it.
 
 One thing worth knowing before reporting that the simulation has frozen: browsers suspend
-animation frames in background tabs, so an unfocused tab genuinely stops simulating and every
+animation frames in background tabs, so an unfocused tab stops simulating and every
 number reads zero. Check the tab is focused first.
 
 ## Code of conduct

@@ -80,7 +80,7 @@ export const SCALE_FROM_ZERO: Question = {
     method:
       'Divide a month of traffic by its seconds to get a rate. Reads outnumber writes.',
     framing: {
-      say: 'This path teaches how busy systems behave. Interview practice is a bonus.',
+      say: 'This path teaches how busy systems behave.',
       ref: HELLO_PREPARE,
     },
   },

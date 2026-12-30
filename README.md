@@ -45,49 +45,42 @@
   </p>
 </div>
 
-Breakscale lets you put load balancers, caches, databases, queues and 29 other components on a
-canvas, wire them into a system, and drag the traffic up until something gives. What you see
-while it happens is a real discrete-event simulation: latency percentiles climbing, queues
-filling, circuit breakers tripping, and whole systems collapsing into retry storms, all measured
-from individual simulated requests rather than drawn to look plausible.
+Put load balancers, caches, databases, queues and 29 other components on a canvas, wire them
+together, and drag the traffic up until something fails. A discrete-event simulation measures
+latency percentiles, queue depth, circuit breaker trips and retry storms from individual simulated
+requests.
 
-It runs in your browser, inside VS Code, and inside your AI assistant, which can read your code,
-draw your architecture, and tell you where it breaks.
+It runs in your browser, in VS Code, and in your AI assistant.
 
-## Why it exists
+## Why
 
-Most system design material is static diagrams and rules of thumb. "Add a cache." "Use a queue."
-That makes it hard to build any intuition for why p99 latency falls off a cliff once utilisation
-passes 80 percent, or how a short timeout with a couple of retries turns one slow database into a
-total outage.
-
-Breakscale runs the experiment instead of describing it. Load the Retry Storm example, drag the
-traffic up, and watch goodput fall to zero while the database is still working flat out, because
-every request it finishes has already been abandoned by a caller that gave up waiting.
+Static diagrams do not show why p99 latency climbs sharply once utilisation passes 80 percent, or
+how a short timeout with two retries turns one slow database into an outage. Load the Retry Storm
+example and drag the traffic up: goodput falls to zero while the database stays busy, because
+callers have already given up on every request it finishes.
 
 ## Three ways to use it
 
 ### In your browser
 
 Open [breakscale.tech](https://breakscale.tech), pick an example from the left, and raise the
-traffic slider until something turns red. There is no account to make. A design stays in your
-browser unless you share it, and a shared design is encrypted before it leaves, with the key kept
+traffic slider until something turns red. No account is needed. A design stays in your browser
+unless you share it, and a shared design is encrypted before it leaves, with the key kept
 in the part of the link that browsers never send to a server.
 
 ### In VS Code
 
 Install [Breakscale from the Marketplace](https://marketplace.visualstudio.com/items?itemName=xevrion.breakscale)
-and run **Open Breakscale** from the command palette. The whole simulator opens in a panel beside
-your code, with the same engine and examples as the website, and it works offline. Designs you
+and run **Open Breakscale** from the command palette. The simulator opens in a panel beside your
+code, with the same engine and examples as the website, and works offline. Designs you
 save there live in VS Code's own storage; a share link or a `.breakscale` file moves one between
 the editor and the website.
 
 ### With your AI assistant
 
 Breakscale is also an [MCP server](mcp/README.md), so Claude, Copilot, Cursor, Codex and other
-assistants can use it for you. Point one at a repo and ask it to turn the architecture into a
-design, or just describe a system, and it builds the design, runs it through the same engine, and
-comes back with measured numbers and a breakscale.tech link that opens it.
+assistants can use it. Point one at a repo, or describe a system, and it builds the design, runs
+it through the same engine, and returns measured numbers and a breakscale.tech link.
 
 The server is hosted at `https://mcp.breakscale.tech/mcp`, so there is nothing to install. In
 claude.ai, add that URL under **Customize > Connectors > Add custom connector**. Elsewhere:
@@ -103,11 +96,10 @@ code --add-mcp '{"name":"breakscale","type":"http","url":"https://mcp.breakscale
 To run it on your own machine instead, any assistant can start `npx -y breakscale-mcp --stdio`
 with Node 20. In assistants that support
 [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps), such as claude.ai, VS Code and
-Cursor, the design also opens as a live canvas right in the chat, and anything you change there
-goes back to the assistant, so its next edit starts from what you are looking at. The
-[MCP guide](mcp/README.md) has setup for every client and some prompts worth trying.
+Cursor, the design also opens as a live canvas in the chat, and your edits there go back to the
+assistant. The [MCP guide](mcp/README.md) has setup for every client.
 
-A few things to ask once it is connected:
+Example prompts:
 
 - "Read this repo and turn its architecture into a Breakscale design. Tell me which numbers you guessed."
 - "Design a URL shortener that handles 2,000 requests a second, and show me where it breaks."
@@ -120,8 +112,8 @@ A few things to ask once it is connected:
   gateways, serverless functions, bulkheads and more.
 - **24 worked examples.** Seventeen teaching scenarios that each isolate one failure mode, and seven
   reconstructions of real architectures.
-- **A real discrete-event engine.** Finite server slots, gamma-distributed service times and
-  measured percentiles, with no formula standing in for the simulation.
+- **A discrete-event engine.** Finite server slots, gamma-distributed service times and measured
+  percentiles.
 - **Faults.** Crash a node, restart it, crash one instance, slow it, stall it or make it glitch.
   Cut a connection, drop packets on it, deliver requests twice or lose the answers coming back.
   Every fault can be undone, and Reset plays them again at the same moments.
@@ -143,13 +135,12 @@ A few things to ask once it is connected:
   losses and full waiting lines marked, and each client's own p99 and failure rate.
 - **Deterministic runs.** The same seed and topology replay identically, every time, and a replay
   link plays the exact run for someone else.
-- **Explanations built in.** Every metric and unit has a plain-language definition one hover away.
+- **Definitions.** Hover any metric or unit for a plain-language definition.
 - **Share links and design files.** Send a design as an encrypted link, or save it as a
   `.breakscale` file that opens on the website and in VS Code.
-- **Made to use quickly.** A Ctrl+K command palette, context menus, copy and paste, speed control,
+- **Controls.** A Ctrl+K command palette, context menus, copy and paste, speed control,
   a pinned run to compare against, and a presenting mode for teaching a room.
-- **Private by design.** No account, and your designs never leave your machine unless you share
-  them. The website counts page views with Vercel's cookie-free analytics; the extension and the
+- **Privacy.** No account, and your designs never leave your machine unless you share them. The website counts page views with Vercel's cookie-free analytics; the extension and the
   MCP server have no analytics at all.
 
 ## Examples
@@ -173,8 +164,8 @@ leaves out: they are teaching diagrams, not insider knowledge.
 
 ## How the simulation works
 
-The engine in `src/sim` is a discrete-event simulator. Requests are real objects moving through
-the topology, and a handful of details are what make its results worth trusting.
+The engine in `src/sim` is a discrete-event simulator. Each request is an object moving through
+the topology.
 
 **Finite server slots.** A component's `capacity` is how many requests it can work on at once, and
 `instances` is how many copies of it are running. Anything beyond `instances × capacity` waits in a
@@ -182,16 +173,13 @@ real FIFO queue, and anything beyond the queue limit is shed. A service, worker 
 slot while it waits on the parts it calls, so a slow database fills the servers in front of it too.
 
 **Service time variance.** Service time is a mean plus a coefficient of variation, sampled from a
-gamma distribution. Variance is what pulls tail latency away from the average, so it is modelled
-rather than assumed away.
+gamma distribution. Higher variance pulls tail latency away from the average.
 
 **Abandoned work still burns capacity.** When a caller times out, the downstream keeps working on a
-request nobody is waiting for any more. That is why retry storms are something you can watch here
-rather than something you read about.
+request nobody is waiting for any more. This is what drives retry storms.
 
 **Queues acknowledge immediately.** A request entering a queue resolves as a success at that point,
-and the message is buffered for workers, so backlog depth is real and you can watch it build and
-drain.
+and the message is buffered for workers until they drain it.
 
 **Percentiles are measured.** p50, p95 and p99 come from a ring buffer of completed request
 latencies, never from multiplying a mean by a constant.
@@ -255,8 +243,8 @@ The [docs](https://docs.breakscale.tech) cover every goal and option.
   [CONTRIBUTING.md](CONTRIBUTING.md), which covers how the project fits together and the bar a
   change has to clear.
 
-The short version of that bar is that the numbers have to be true. People learn from this tool, so
-a plausible-looking number is worse than no number at all.
+The main rule: every number shown must be measured. People learn from this tool, so a guessed
+number is worse than none.
 
 ## Built with
 

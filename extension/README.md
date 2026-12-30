@@ -1,22 +1,18 @@
 # Breakscale for VS Code
 
 Breakscale is a system design simulator for learning how distributed systems behave under load.
-Place components on a canvas, wire them together, then drag a slider and watch real queueing
-behaviour emerge: latency percentiles climbing, queues filling, circuit breakers tripping, whole
-systems collapsing into retry storms.
+Place components on a canvas, wire them together, then drag the traffic slider to see latency
+percentiles climb, queues fill, circuit breakers trip and retry storms form. Every number is
+measured from a discrete-event simulation.
 
-Every number comes from an actual discrete-event simulation. Nothing is faked, approximated, or
-animated to look plausible.
-
-This extension runs the whole simulator in an editor panel, so the thing you reach for while
-thinking about an architecture is in the same window as the code you are thinking about.
+This extension runs the simulator in an editor panel beside your code.
 
 ![Breakscale running in a VS Code panel, showing the WhatsApp reconstruction under load](docs/screenshot.png)
 
 ## Using it
 
 Open the command palette and run **Open Breakscale**. The panel opens beside your editor and
-behaves exactly like the web app: 33 components, 24 worked examples, chaos controls, and the same
+behaves like the web app: 33 components, 24 worked examples, chaos controls, and the same
 engine underneath.
 
 Everything runs locally. The simulation needs no network, and nothing about your designs is sent
@@ -34,8 +30,7 @@ architectures, each one loadable in a click.
 **Chaos controls.** Crash a node, slow it down, force an error rate, or cut a single link, then
 watch the failure propagate.
 
-**Explanations built in.** Every metric and unit has a plain-language definition, because a number
-a student cannot act on is trivia.
+**Definitions.** Every metric and unit has a plain-language definition.
 
 ## Designs you save
 

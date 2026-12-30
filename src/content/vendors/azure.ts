@@ -87,7 +87,7 @@ export const AZURE: Vendor = {
      */
     service: {
       product: 'Azure Virtual Machines',
-      note: 'Virtual Machines is the size-and-price story a student can reason about. App Service and Container Apps run the same code with the machine hidden, which deploys more easily but hides the capacity number.',
+      note: 'Virtual Machines shows size and price directly. App Service and Container Apps run the same code with the machine hidden, which deploys more easily but hides the capacity number.',
       sizes: [
         {
           name: 'Standard_D2s_v5',

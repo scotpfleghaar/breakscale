@@ -76,7 +76,7 @@ export const VIDEO_STREAMING: Question = {
     method:
       "Divide a day's count by 86,400 to get a rate. One request here is one small chunk.",
     framing: {
-      say: 'This path teaches how systems behave when busy. Interview practice is a bonus.',
+      say: 'This path teaches how systems behave when busy.',
       ref: HELLO_PREPARE,
     },
   },

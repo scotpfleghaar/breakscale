@@ -225,7 +225,7 @@ export const CHALLENGES: Challenge[] = [
       'Look at the workers. How many jobs a second can they finish? What is each one waiting on?',
     ],
     lesson:
-      "A queue does not fix a shortfall; it only puts it off. Here 100 jobs a second more came in than the workers could finish, so the queue of 1,000 filled in about ten seconds and then started refusing uploads. The queue's size decides how long you can be wrong, but the workers decide whether you are, so watch how deep the queue is, not only the errors.",
+      "A queue does not fix a shortfall; it delays it. Here 100 jobs a second more came in than the workers could finish, so the queue of 1,000 filled in about ten seconds and then started refusing uploads. The queue's size decides how long the shortfall stays hidden, and the workers decide whether there is one, so watch how deep the queue is, not only the errors.",
   },
 
   /* ---------------- tier 3 ---------------- */

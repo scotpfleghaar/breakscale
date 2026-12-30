@@ -150,7 +150,7 @@ export const AWS: Vendor = {
 
     service: {
       product: 'Amazon EC2',
-      note: 'The instance a student pictures when they say "a server". ECS, EKS and App Runner all schedule onto the same hardware, so the sizes below are what any of them ultimately buy.',
+      note: 'The usual meaning of "a server". ECS, EKS and App Runner all schedule onto the same hardware, so the sizes below are what any of them ultimately buy.',
       sizes: [
         {
           name: 't3.micro',
@@ -210,7 +210,7 @@ export const AWS: Vendor = {
 
     db: {
       product: 'Amazon RDS',
-      note: 'RDS runs the engine a student already knows, usually PostgreSQL or MySQL. Aurora is the AWS-built alternative and DynamoDB is not relational at all, so neither is the honest default for a box labelled "database". Prices below are PostgreSQL, Single-AZ; Multi-AZ costs more.',
+      note: 'RDS runs familiar engines, usually PostgreSQL or MySQL. Aurora is the AWS-built alternative and DynamoDB is not relational at all, so neither is a good default for a box labelled "database". Prices below are PostgreSQL, Single-AZ; Multi-AZ costs more.',
       sizes: [
         {
           name: 'db.t4g.micro',
@@ -356,7 +356,7 @@ export const AWS: Vendor = {
 
     timeseriesdb: {
       product: 'Amazon Timestream for InfluxDB',
-      note: 'Timestream now covers time series through managed InfluxDB, which is also the engine a student is most likely to have met.',
+      note: 'Timestream now covers time series through managed InfluxDB, the most widely known engine of this kind.',
     },
 
     graphdb: {
@@ -365,7 +365,7 @@ export const AWS: Vendor = {
 
     coldstorage: {
       product: 'Amazon S3 Glacier',
-      note: 'A storage class of S3 rather than a separate service, chosen because the retrieval delay is the thing being taught.',
+      note: 'A storage class of S3 rather than a separate service, chosen for its retrieval delay.',
     },
 
     vectordb: {
@@ -414,7 +414,7 @@ export const AWS: Vendor = {
 
     shard: {
       product: 'Amazon RDS',
-      note: 'AWS sells no sharding product for RDS. A shard is one more independent RDS instance and the application decides what goes where, which is the point worth teaching.',
+      note: 'AWS sells no sharding product for RDS. A shard is one more independent RDS instance and the application decides what goes where.',
     },
 
     edgecompute: {

@@ -52,8 +52,7 @@ const HELLO_PREPARE: Ref = {
 export const NOTIFICATION_SYSTEM: Question = {
   id: 'notification-system',
   name: 'Design a notification system',
-  blurb:
-    'Send through providers you do not control, and watch each piece earn its place.',
+  blurb: 'Send through providers you do not control, adding one piece at a time.',
   intro: {
     title: 'The question',
     does: [
@@ -87,7 +86,7 @@ export const NOTIFICATION_SYSTEM: Question = {
     method:
       "Divide a day's total by 86,400 seconds to get a steady rate. Then design for the worst burst.",
     framing: {
-      say: 'This path teaches how busy systems behave. Interview practice is a bonus.',
+      say: 'This path teaches how busy systems behave.',
       ref: HELLO_PREPARE,
     },
   },

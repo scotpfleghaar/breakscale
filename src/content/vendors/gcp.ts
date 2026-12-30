@@ -73,7 +73,7 @@ export const GCP: Vendor = {
 
     service: {
       product: 'Compute Engine',
-      note: 'A plain virtual machine, chosen here because the sizes are the thing a student is picking. Cloud Run is the same workload without the machine choice, and GKE is the same workload with a cluster around it.',
+      note: 'A plain virtual machine, chosen here because you pick its size. Cloud Run is the same workload without the machine choice, and GKE is the same workload with a cluster around it.',
       sizes: [
         // N2 is Google's mainstream general-purpose Intel series and the
         // one whose sizes read most like the textbook "4 vCPU, 16 GB box".
@@ -134,7 +134,7 @@ export const GCP: Vendor = {
 
     db: {
       product: 'Cloud SQL',
-      note: 'The managed relational database a student reaches for first. Spanner is the other choice and is a different lesson: it scales horizontally and costs accordingly, so it is not the default here.',
+      note: 'The usual first choice for a managed relational database. Spanner is the other choice: it scales horizontally and costs accordingly, so it is not the default here.',
       sizes: [
         // Cloud SQL names a custom machine as db-custom-VCPU-MEMORYMB, where
         // the memory half is megabytes. Enterprise edition allows 1 to 96
@@ -207,7 +207,7 @@ export const GCP: Vendor = {
 
     cache: {
       product: 'Memorystore for Redis',
-      note: 'Memorystore also comes in Valkey, Memcached and Redis Cluster flavours. Plain Redis is the one a student means by "add a cache".',
+      note: 'Memorystore also comes in Valkey, Memcached and Redis Cluster flavours. Plain Redis is the usual meaning of "add a cache".',
       sizes: [
         // Memorystore is NOT sized by machine type. You choose a memory size
         // in GiB, and the capacity tier that size falls into sets the price
@@ -301,7 +301,7 @@ export const GCP: Vendor = {
 
     searchindex: {
       product: 'Agent Search',
-      note: 'Google has no managed Elasticsearch or OpenSearch of its own, which is the honest answer for a student who wants a search index you operate. Agent Search is the first-party product for searching your own data, and it is a retrieval service rather than an inverted index. Its own docs list six former names, including Vertex AI Search and Enterprise Search, so expect older material to call it something else.',
+      note: 'Google has no managed Elasticsearch or OpenSearch of its own, so there is no direct match for a search index you operate. Agent Search is the first-party product for searching your own data, and it is a retrieval service rather than an inverted index. Its own docs list six former names, including Vertex AI Search and Enterprise Search, so expect older material to call it something else.',
     },
 
     timeseriesdb: {
@@ -341,7 +341,7 @@ export const GCP: Vendor = {
 
     lambda: {
       product: 'Cloud Run functions',
-      note: 'Renamed from Cloud Functions. Google folded the functions product into Cloud Run, so the name a student sees today is this one.',
+      note: 'Renamed from Cloud Functions. Google folded the functions product into Cloud Run, so this is the current name.',
     },
 
     cron: {

@@ -502,7 +502,7 @@ const COINBASE26: Incident = {
       'When the switch happens, the standby takes every order the engine was taking. Is it big enough for that?',
     ],
     lesson:
-      'Orders reached the standby because something switched to it on its own, and it kept up because it was as big as the engine it replaced. A standby that is too small, or that someone has to start by hand, fails just when it is needed. The orders lost were the few seconds the switch takes. The only way to know a failover works is to cause the fault and watch, which is what this check did, and what Coinbase now plans to do in production on a regular schedule.',
+      'Orders reached the standby because something switched to it on its own, and it kept up because it was as big as the engine it replaced. A standby that is too small, or that someone has to start by hand, fails just when it is needed. The orders lost were the few seconds the switch takes. To know a failover works, you have to cause the fault and watch, as this check did, and what Coinbase now plans to do in production on a regular schedule.',
   },
 };
 

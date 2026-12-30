@@ -1174,7 +1174,7 @@ const rateLimitedApi: Topology = {
       'rl-note-trade',
       40,
       320,
-      'The limiter does not add capacity. It refuses some requests quickly so the rest are answered quickly: at 600 offered it serves 200 at 36ms, where removing it serves 240 at 235ms. Saying no fast is what buys the predictable wait.',
+      'The limiter does not add capacity. It refuses some requests quickly so the rest are answered quickly: at 600 offered it serves 200 at 36ms, where removing it serves 240 at 235ms. Refusing quickly keeps the wait predictable.',
       340,
     ),
   ],
@@ -1384,7 +1384,7 @@ const autoscalingService: Topology = {
       'as-note-lag',
       40,
       456,
-      'Raise the load and capacity does not follow. The controller waits out three seconds of cooldown, decides, and the new machines take four more to boot. Requests fail in that gap, and the gap is the point: an autoscaler lags, it does not shield.',
+      'Raise the load and capacity does not follow. The controller waits out three seconds of cooldown, decides, and the new machines take four more to boot. Requests fail in that gap: an autoscaler reacts late.',
       340,
     ),
   ],
@@ -2309,7 +2309,7 @@ const discord: Topology = {
       'dc-note-fanout',
       1608,
       272,
-      'Drag the message rate up and watch the push servers. One message becomes one delivery per pod, and each pod can only do about 130 a second. Past that, members stop seeing messages while the senders see no errors at all. That silence is what makes fan-out hard.',
+      'Drag the message rate up and watch the push servers. One message becomes one delivery per pod, and each pod can only do about 130 a second. Past that, members stop seeing messages while the senders see no errors at all. The sender cannot see the loss.',
       320,
     ),
     note(
@@ -2548,7 +2548,7 @@ const uber: Topology = {
       'ub-note-fan',
       1320,
       40,
-      'One rider request touches four services before an offer comes back. The slowest of them sets the wait, so a match happens at the speed of the weakest link here.',
+      'One rider request touches four services before an offer comes back. The slowest of them sets the wait, so it sets how long a match takes.',
       300,
     ),
     // The lesson. Payments is the only node in the diagram whose ceiling is
@@ -3321,7 +3321,7 @@ const twitter: Topology = {
       'tw-note-celeb',
       16,
       632,
-      'Every 20 seconds a famous account tweets, and that one tweet becomes 200 fan-out jobs at once. This is why very large accounts get handled differently from everyone else.',
+      'Every 20 seconds a famous account tweets, and that one tweet becomes 200 fan-out jobs at once. This is why very large accounts are handled differently.',
       236,
     ),
   ],
@@ -3528,7 +3528,7 @@ const stripe: Topology = {
       'sr-note-idem',
       16,
       320,
-      'A payment is the one thing you must never do twice. Each charge carries a key, and a retry of a charge already made gets the stored answer back instead of a second charge.',
+      'A payment must never be made twice. Each charge carries a key, and a retry of a charge already made gets the stored answer back instead of a second charge.',
       236,
     ),
     // The lesson. Every protection in this example is about refusing
@@ -3727,7 +3727,7 @@ const whatsapp: Topology = {
       'wa-note-route',
       1320,
       232,
-      'The router does almost nothing per message: it cannot even read them. At 400 a second it is about one percent busy. Simple and small beat big here, and that was the point.',
+      'The router does almost nothing per message: it cannot even read them. At 400 a second it is about one percent busy. A small, simple router is enough here.',
       300,
     ),
     // The lesson. Senders essentially cannot fail, which is exactly what
@@ -3923,7 +3923,7 @@ export const PRESETS: Preset[] = [
     name: 'Twitter/X: timeline fan-out',
     tagline: 'One tweet becoming a hundred thousand writes',
     description:
-      'A simplified reconstruction of the Twitter timeline from Raffi Krikorian\'s "Timelines at Scale" talk; numbers are illustrative. Tweets fan out on write into precomputed timelines, so reads are one cache hit; every 20s a celebrity tweet dumps 200 fanout jobs on the firehose. Past 2x the fanout group never catches up again: reads stay green while timelines quietly go stale, and only the consumer lag tells the truth.',
+      'A simplified reconstruction of the Twitter timeline from Raffi Krikorian\'s "Timelines at Scale" talk; numbers are illustrative. Tweets fan out on write into precomputed timelines, so reads are one cache hit; every 20s a celebrity tweet dumps 200 fanout jobs on the firehose. Past 2x the fanout group never catches up again: reads stay green while timelines quietly go stale, and only the consumer lag shows it.',
     topology: twitter,
   },
   {
@@ -3931,7 +3931,7 @@ export const PRESETS: Preset[] = [
     name: 'Stripe: correctness over availability',
     tagline: 'Refusing work rather than charging twice',
     description:
-      'A simplified reconstruction of Stripe from their published posts on rate limiters, idempotency and the ledger; numbers are illustrative. Duplicate retries answer from the idempotency store, a breaker fails charges fast when the card networks brown out, webhooks redeliver onto a dead-letter shelf, and at 4x the gateway sheds excess charges at the door while dashboards throttle against their replicas. Crash the ledger: charges stop dead, dashboards keep reading, and that ordering is the design.',
+      'A simplified reconstruction of Stripe from their published posts on rate limiters, idempotency and the ledger; numbers are illustrative. Duplicate retries answer from the idempotency store, a breaker fails charges fast when the card networks brown out, webhooks redeliver onto a dead-letter shelf, and at 4x the gateway sheds excess charges at the door while dashboards throttle against their replicas. Crash the ledger: charges stop dead, dashboards keep reading.',
     topology: stripe,
   },
   {
